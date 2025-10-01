@@ -5,29 +5,28 @@ public class Rectangle {
     private final double height;
     private final double area;
     private final double perimeter;
-
     /**
-     * Constructeur avec validation et calculs préliminaires
-     * AVANT super():
-     * - Valider que width et height sont > 0
-     * - Calculer l'aire
-     * - Calculer le périmètre
-     * - Loguer la création (optionnel)
+     * Constructor with validation and preliminary calculations
+     * BEFORE super():
+     * - Validate that width and height are > 0
+     * - Calculate the area
+     * - Calculate the perimeter
+     * - Optionally log the creation
      */
     public Rectangle(double width, double height) {
-        // TODO: Validation des dimensions
+        // TODO: Validate dimensions
         if (/* TODO */ true) {
-            throw new IllegalArgumentException("Les dimensions doivent être positives");
+            throw new IllegalArgumentException("Dimensions must be positive");
         }
 
-        // TODO: Calculs préliminaires
+        // TODO: Preliminary calculations
         double calculatedArea = -1/* TODO */;
         double calculatedPerimeter = -1/* TODO */;
 
-        // TODO: Log optionnel
-        System.out.println("Création d'un rectangle...");
+        // TODO: Optional logging
+        System.out.println("Creating a rectangle...");
 
-        super(); // Appel explicite après les traitements
+        super(); // Explicit call after processing
 
         this.width = width;
         this.height = height;
@@ -36,26 +35,18 @@ public class Rectangle {
     }
 
     /**
-     * Constructeur pour un carré (délégation avec this())
-     * AVANT this():
-     * - Valider que side > 0
-     * - Calculer le côté normalisé (arrondi à 2 décimales)
+     * Constructor for a square (delegation using this())
+     * BEFORE this():
+     * - Validate that side > 0
+     * - Calculate the normalized side (rounded to 2 decimal places)
      */
     public Rectangle(double side) {
         // TODO: Validation
 
-        // TODO: Normalisation
-        double normalizedSide = -1/* TODO: arrondir à 2 décimales */;
+        // TODO: Normalization
+        double normalizedSide = -1/* TODO: round to 2 decimal places */;
 
         this(normalizedSide, normalizedSide);
-    }
-
-    public double getArea() {
-        return area;
-    }
-
-    public double getPerimeter() {
-        return perimeter;
     }
 
     @Override
@@ -66,18 +57,19 @@ public class Rectangle {
 
     // Tests
     public static void main(String[] args) {
-        // TODO: Tester les constructeurs
+        // TODO: Test constructors
         Rectangle r1 = new Rectangle(5.0, 3.0);
         System.out.println(r1);
 
-        Rectangle r2 = new Rectangle(4.0); // carré
+        Rectangle r2 = new Rectangle(4.0); // square
         System.out.println(r2);
 
-        // TODO: Tester les cas d'erreur
+        // TODO: Test error cases
         try {
             Rectangle r3 = new Rectangle(-5.0, 3.0);
         } catch (IllegalArgumentException e) {
-            System.out.println("Erreur attendue: " + e.getMessage());
+            System.out.println("Expected error: " + e.getMessage());
         }
     }
+
 }

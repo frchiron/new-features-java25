@@ -9,8 +9,8 @@ There is no connection between the different exercises; you can complete them in
 > TODO translation
 > 
 - [Pre-requisites](#Pre-requisites)
-- [Exercice 1 : Primitive Types in Patterns (Preview)](#exercice-1--primitive-types-in-patterns-preview)
-- [Exercice 2 : Flexible Constructor Bodies (Preview)](#exercice-2--flexible-constructor-bodies-preview)
+- [Exercise 1 : Primitive Types in Patterns (Preview)](#exercise-1--primitive-types-in-patterns-preview)
+- [Exercise 2 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
 - [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
 - [Exercice 4 : Scoped Values avec Virtual Threads](#exercice-4--scoped-values-avec-virtual-threads)
 
@@ -27,7 +27,7 @@ $ javac -version
 javac 25
 ```
 
-## Exercice 1 : Primitive Types in Patterns (Preview)
+## Exercise 1 : Primitive Types in Patterns (Preview)
 
 **Objective : Use pattern matching with primitive types**
   * cf https://openjdk.org/jeps/488 
@@ -69,11 +69,13 @@ public String categorizeNumber(Object obj) {
 
 
 
-## Exercice 2 : Flexible Constructor Bodies (Preview)
+## Exercise 2 : Flexible Constructor Bodies (Preview)
 
-* Objectif : Utiliser les statements avant l'appel à super() ou this()
+**Objective : Use statements before call to super() or this()**
 
-* Avant Java 25
+### How it work
+
+* Before Java 25
 ```java
 public class User {
     private final String username;
@@ -82,7 +84,7 @@ public class User {
     public User(String username, String email) {
         super();
         if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("Username invalide");
+            throw new IllegalArgumentException("invalid username");
         }
         this.username = username;
         this.email = email;
@@ -90,16 +92,16 @@ public class User {
 }
 ```
 
-* Avec Java 25
+* After Java 25
 ```java
 public class User {
     private final String username;
     private final String email;
 
     public User(String username, String email) {
-        // Validation AVANT super()
+        // Validation BEFORE super()
         if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("Username invalide");
+            throw new IllegalArgumentException("invalid username");
         }
         String normalized = email.toLowerCase().trim();
         
@@ -109,8 +111,10 @@ public class User {
     }
 }
 ```
+### Action 
 
-* À faire : Squelette de code `Rectangle`
+> Update `Rectangle`
+
 
 ## Exercice 3 : Stream Gatherers (Finalisation)
 
