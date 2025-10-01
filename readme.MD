@@ -73,6 +73,8 @@ public String categorizeNumber(Object obj) {
 
 **Objective : Use statements before call to super() or this()**
 
+* see https://openjdk.org/jeps/513 
+
 ### How it work
 
 * Before Java 25
@@ -113,7 +115,7 @@ public class User {
 ```
 ### Action 
 
-> Update `Rectangle`
+> Update `Rectangle` so that all tests in `RectangleTest` are successful
 
 
 ## Exercice 3 : Stream Gatherers (Finalisation)
@@ -670,18 +672,10 @@ public class Calculator {
         /// TODO: Documenter le module (magnitude)
         /// Formule: |z| = √RéessayerCette réponse a été interrompue car Claude a atteint sa longueur maximale de message. Cliquez sur continuer pour permettre à Claude de poursuivre.ContinuerClaude peut faire des erreurs. Assurez-vous de vérifier ses réponses.
 ```
-# OLD PART, TODO needs to see what to keep
-## Exercise 1 – Flexible Constructors (JEP 513)
-* Validate a field before calling super().
-* In `EmployeeTest`, enable the test `super_must_not_be_called_if_validation_fails`: ensure super() is not called if validation fails.
-* Make changes in `Employee` so that the test passes 
 
 
-## Exercise 2 – Pattern matching on primitives - JEP 507
-* In `AnalyzeObject`, replace the casting to int by pattern matching on primitive with `switch`
-> TODO à enrichir customiser
 
-## Exercise 3 - Compact program - JEP 512
+## Exercise 6 - Compact program - JEP 512
 
 * Compile & run existing `SayHello` class
 ```
@@ -693,6 +687,18 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 
 * Simplify SayHello so that there is not explicit class
 * Output should be the same when running `SayHello` class
+* 
+# OLD PART, TODO needs to see what to keep
+## Exercise 1 – Flexible Constructors (JEP 513)
+* Validate a field before calling super().
+* In `EmployeeTest`, enable the test `super_must_not_be_called_if_validation_fails`: ensure super() is not called if validation fails.
+* Make changes in `Employee` so that the test passes 
+
+
+## Exercise 2 – Pattern matching on primitives - JEP 507
+* In `AnalyzeObject`, replace the casting to int by pattern matching on primitive with `switch`
+> TODO à enrichir customiser
+
 
 ## Exercise 4 - Scoped values - JEP 506
 
