@@ -1,9 +1,16 @@
 Kata Java 25 : Les Nouveautés
 
 
-## Disclaimer
+This is a simple project to showcase Java 25 features.
 
-> TODO add pre-requisites (check javac version)
+## Pre-requisites
+
+* Install JDK 25 and check `javac` returns 25 
+
+```
+$ javac -version
+javac 25
+```
 
 ## Exercice 1 : Primitive Types in Patterns (Preview)
 
@@ -12,97 +19,37 @@ Kata Java 25 : Les Nouveautés
 * Avant Java 25
 ```java
 public String categorizeNumber(Object obj) {
-if (obj instanceof Integer) {
-int value = (Integer) obj;
-if (value < 0) return "négatif";
-if (value == 0) return "zéro";
-return "positif";
-} else if (obj instanceof Long) {
-long value = (Long) obj;
-if (value < 0) return "négatif long";
-return "positif long";
-}
-return "pas un nombre";
+    if (obj instanceof Integer) {
+        int value = (Integer) obj;
+        if (value < 0) return "négatif";
+        if (value == 0) return "zéro";
+        return "positif";
+    } else if (obj instanceof Long) {
+        long value = (Long) obj;
+        if (value < 0) return "négatif long";
+        return "positif long";
+    }
+    return "pas un nombre";
 }
 ```
 
 * Avec Java 25
 ```java
 public String categorizeNumber(Object obj) {
-return switch (obj) {
-case int i when i < 0 -> "négatif";
-case int i when i == 0 -> "zéro";
-case int i -> "positif";
-case long l when l < 0 -> "négatif long";
-case long l -> "positif long";
-default -> "pas un nombre";
-};
+    return switch (obj) {
+        case int i when i < 0 -> "négatif";
+        case int i when i == 0 -> "zéro";
+        case int i -> "positif";
+        case long l when l < 0 -> "négatif long";
+        case long l -> "positif long";
+        default -> "pas un nombre";
+    };
 }
 ```
 
-* À faire : Squelette de code
+* À faire : Squelette de code `NumberCategorizer`
 
-```java
-public class NumberCategorizer {
 
-    /**
-     * Catégorise un objet numérique selon son type et sa valeur
-     * - byte: "très petit" si < 10, "petit" sinon
-     * - short: "court positif" ou "court négatif"
-     * - int: "entier nul", "entier positif", "entier négatif"
-     * - long: "long pair" ou "long impair"
-     * - float: "décimal simple positif/négatif"
-     * - double: "décimal double précision" + signe
-     */
-    public String categorizeNumber(Object obj) {
-        return switch (obj) {
-            // TODO: Compléter avec les patterns pour byte
-            case byte b when /* TODO */ -> /* TODO */;
-            
-            // TODO: Compléter avec les patterns pour short
-            
-            // TODO: Compléter avec les patterns pour int
-            
-            // TODO: Compléter avec les patterns pour long (pair/impair)
-            
-            // TODO: Compléter avec les patterns pour float
-            
-            // TODO: Compléter avec les patterns pour double
-            
-            default -> "type non supporté";
-        };
-    }
-    
-    /**
-     * Calcule une opération mathématique sur deux objets numériques
-     * Retourne le résultat sous forme de double
-     */
-    public double calculate(Object a, Object b, String operation) {
-        // TODO: Utiliser le pattern matching pour extraire les valeurs
-        // et effectuer l'opération demandée (+, -, *, /)
-        return switch (a) {
-            // TODO: Implémenter
-            default -> 0.0;
-        };
-    }
-    
-    // Tests
-    public static void main(String[] args) {
-        NumberCategorizer cat = new NumberCategorizer();
-        
-        // TODO: Tester avec différents types
-        System.out.println(cat.categorizeNumber((byte) 5));
-        System.out.println(cat.categorizeNumber((short) -100));
-        System.out.println(cat.categorizeNumber(42));
-        System.out.println(cat.categorizeNumber(123456789L));
-        System.out.println(cat.categorizeNumber(3.14f));
-        System.out.println(cat.categorizeNumber(2.718281828));
-        
-        // TODO: Tester calculate
-        System.out.println(cat.calculate(10, 5, "+"));
-    }
-}
-```
 
 ## Exercice 2 : Flexible Constructor Bodies (Preview)
 
@@ -111,8 +58,8 @@ public class NumberCategorizer {
 * Avant Java 25
 ```java
 public class User {
-private final String username;
-private final String email;
+    private final String username;
+    private final String email;
 
     public User(String username, String email) {
         super();
@@ -128,8 +75,8 @@ private final String email;
 * Avec Java 25
 ```java
 public class User {
-private final String username;
-private final String email;
+    private final String username;
+    private final String email;
 
     public User(String username, String email) {
         // Validation AVANT super()
@@ -145,90 +92,7 @@ private final String email;
 }
 ```
 
-* À faire : Squelette de code
-```java
-public class Rectangle {
-private final double width;
-private final double height;
-private final double area;
-private final double perimeter;
-
-    /**
-     * Constructeur avec validation et calculs préliminaires
-     * AVANT super():
-     * - Valider que width et height sont > 0
-     * - Calculer l'aire
-     * - Calculer le périmètre
-     * - Loguer la création (optionnel)
-     */
-    public Rectangle(double width, double height) {
-        // TODO: Validation des dimensions
-        if (/* TODO */) {
-            throw new IllegalArgumentException("Les dimensions doivent être positives");
-        }
-        
-        // TODO: Calculs préliminaires
-        double calculatedArea = /* TODO */;
-        double calculatedPerimeter = /* TODO */;
-        
-        // TODO: Log optionnel
-        System.out.println("Création d'un rectangle...");
-        
-        super(); // Appel explicite après les traitements
-        
-        this.width = width;
-        this.height = height;
-        this.area = calculatedArea;
-        this.perimeter = calculatedPerimeter;
-    }
-    
-    /**
-     * Constructeur pour un carré (délégation avec this())
-     * AVANT this():
-     * - Valider que side > 0
-     * - Calculer le côté normalisé (arrondi à 2 décimales)
-     */
-    public Rectangle(double side) {
-        // TODO: Validation
-        
-        // TODO: Normalisation
-        double normalizedSide = /* TODO: arrondir à 2 décimales */;
-        
-        this(normalizedSide, normalizedSide);
-    }
-    
-    public double getArea() {
-        return area;
-    }
-    
-    public double getPerimeter() {
-        return perimeter;
-    }
-    
-    @Override
-    public String toString() {
-        return "Rectangle[width=%.2f, height=%.2f, area=%.2f, perimeter=%.2f]"
-            .formatted(width, height, area, perimeter);
-    }
-    
-    // Tests
-    public static void main(String[] args) {
-        // TODO: Tester les constructeurs
-        Rectangle r1 = new Rectangle(5.0, 3.0);
-        System.out.println(r1);
-        
-        Rectangle r2 = new Rectangle(4.0); // carré
-        System.out.println(r2);
-        
-        // TODO: Tester les cas d'erreur
-        try {
-            Rectangle r3 = new Rectangle(-5.0, 3.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Erreur attendue: " + e.getMessage());
-        }
-    }
-}
-```
+* À faire : Squelette de code `Rectangle`
 
 ## Exercice 3 : Stream Gatherers (Finalisation)
 
@@ -254,107 +118,8 @@ return numbers.stream()
 }
 ```
 
-* À faire : Squelette de code
-```java
+* À faire : Squelette de code dans la classe `TemperatureAnalyzer`
 
-import java.util.stream.Gatherers;
-import java.util.*;
-
-public class TemperatureAnalyzer {
-
-    /**
-     * Analyse les températures avec des fenêtres glissantes de 3 jours
-     * Retourne la température moyenne de chaque fenêtre
-     */
-    public List<Double> averageByWindow(List<Double> temperatures, int windowSize) {
-        // TODO: Utiliser Gatherers.windowSliding
-        // TODO: Calculer la moyenne de chaque fenêtre
-        return temperatures.stream()
-            .gather(/* TODO */)
-            .map(window -> /* TODO: calculer la moyenne */)
-            .toList();
-    }
-    
-    /**
-     * Détecte les séquences de températures croissantes
-     * Retourne une liste de séquences (chaque séquence = liste de températures)
-     */
-    public List<List<Double>> findIncreasingSequences(List<Double> temperatures) {
-        // TODO: Créer un gatherer personnalisé
-        // Indice: utiliser Gatherer.ofSequential()
-        
-        List<List<Double>> sequences = new ArrayList<>();
-        List<Double> currentSequence = new ArrayList<>();
-        
-        // TODO: Implémenter la logique de détection
-        // Une nouvelle séquence commence quand la température diminue
-        
-        return sequences;
-    }
-    
-    /**
-     * Groupe les températures par tranches de 5°C
-     * Ex: 0-5°C, 5-10°C, 10-15°C, etc.
-     * Retourne une map: clé = tranche (ex: "5-10"), valeur = liste des températures
-     */
-    public Map<String, List<Double>> groupByRange(List<Double> temperatures) {
-        // TODO: Utiliser les streams et groupingBy
-        // TODO: Créer les clés sous forme "min-max"
-        return temperatures.stream()
-            .collect(/* TODO */);
-    }
-    
-    /**
-     * Trouve les pics de température (température > aux 2 voisines)
-     * Utilise windowSliding(3)
-     */
-    public List<Double> findPeaks(List<Double> temperatures) {
-        // TODO: Utiliser windowSliding(3)
-        // TODO: Vérifier si l'élément du milieu est un pic
-        return temperatures.stream()
-            .gather(Gatherers.windowSliding(3))
-            .filter(window -> /* TODO: vérifier si c'est un pic */)
-            .map(window -> /* TODO: extraire la température du milieu */)
-            .toList();
-    }
-    
-    /**
-     * Calcule les variations de température entre jours consécutifs
-     * Utilise mapMulti ou un gatherer personnalisé
-     */
-    public List<Double> calculateVariations(List<Double> temperatures) {
-        // TODO: Pour chaque paire de jours consécutifs, calculer la différence
-        // Indice: windowSliding(2)
-        return null; // TODO
-    }
-    
-    // Tests
-    public static void main(String[] args) {
-        TemperatureAnalyzer analyzer = new TemperatureAnalyzer();
-        
-        List<Double> temps = List.of(
-            15.0, 16.5, 18.0, 17.0, 16.0, 19.0, 22.0, 
-            24.0, 23.0, 21.0, 20.0, 22.0, 25.0, 27.0
-        );
-        
-        // TODO: Tester chaque méthode
-        System.out.println("Moyennes par fenêtre de 3: " + 
-            analyzer.averageByWindow(temps, 3));
-        
-        System.out.println("Séquences croissantes: " + 
-            analyzer.findIncreasingSequences(temps));
-        
-        System.out.println("Groupement par tranches: " + 
-            analyzer.groupByRange(temps));
-        
-        System.out.println("Pics de température: " + 
-            analyzer.findPeaks(temps));
-        
-        System.out.println("Variations: " + 
-            analyzer.calculateVariations(temps));
-    }
-}
-```
 
 ## Exercice 4 : Scoped Values avec Virtual Threads
 
