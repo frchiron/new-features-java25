@@ -1,10 +1,13 @@
-# Kata Java 25 : Les Nouveautés
+# Kata Java 25 : New Features
 
-Simple projet pour montrer les fonctionnalités Java 25.
-Il n'y a pas de lien entre les différents exercices, vous pouvez les effectuer dans n'importe quel ordre.
+Simple project to showcase the features of Java 25.
 
-## Table des matières
+There is no connection between the different exercises; you can complete them in any order.
 
+## Table of contents
+
+> TODO translation
+> 
 - [Pre-requisites](#Pre-requisites)
 - [Exercice 1 : Primitive Types in Patterns (Preview)](#exercice-1--primitive-types-in-patterns-preview)
 - [Exercice 2 : Flexible Constructor Bodies (Preview)](#exercice-2--flexible-constructor-bodies-preview)
@@ -17,6 +20,7 @@ Il n'y a pas de lien entre les différents exercices, vous pouvez les effectuer 
 ## Pre-requisites
 
 * Install JDK 25 and check `javac` returns 25 
+  * see https://jdk.java.net/25/
 
 ```
 $ javac -version
@@ -25,40 +29,43 @@ javac 25
 
 ## Exercice 1 : Primitive Types in Patterns (Preview)
 
-* Objectif : Utiliser le pattern matching avec les types primitifs
+**Objective : Use pattern matching with primitive types**
+  * cf https://openjdk.org/jeps/488 
 
-* Avant Java 25
+### How it works
+
+* Before Java 25
 ```java
 public String categorizeNumber(Object obj) {
     if (obj instanceof Integer) {
         int value = (Integer) obj;
-        if (value < 0) return "négatif";
-        if (value == 0) return "zéro";
-        return "positif";
+        if (value < 0) return "negative";
+        if (value == 0) return "zero";
+        return "positive";
     } else if (obj instanceof Long) {
         long value = (Long) obj;
-        if (value < 0) return "négatif long";
-        return "positif long";
+        if (value < 0) return "long negative";
+        return "long positive";
     }
-    return "pas un nombre";
+    return "not a number";
 }
 ```
-
-* Avec Java 25
+* After Java 25
 ```java
 public String categorizeNumber(Object obj) {
     return switch (obj) {
-        case int i when i < 0 -> "négatif";
-        case int i when i == 0 -> "zéro";
-        case int i -> "positif";
-        case long l when l < 0 -> "négatif long";
-        case long l -> "positif long";
-        default -> "pas un nombre";
+        case int i when i < 0 -> "negative";
+        case int i when i == 0 -> "zero";
+        case int i -> "positive";
+        case long l when l < 0 -> "long negative";
+        case long l -> "long positive";
+        default -> "not a number";
     };
 }
 ```
 
-* À faire : Squelette de code `NumberCategorizer`
+### Action
+> Update `NumberCategorizer` using primitive types in pattern, so that all tests in `NumberCategorizerTest` are successful
 
 
 

@@ -14,10 +14,11 @@ public class TemperatureAnalyzer {
     public List<Double> averageByWindow(List<Double> temperatures, int windowSize) {
         // TODO: Utiliser Gatherers.windowSliding
         // TODO: Calculer la moyenne de chaque fenêtre
-        return temperatures.stream()
-                .gather(null/*  TODO */)
-                .map(window -> /* TODO: calculer la moyenne */)
-                .toList();
+     /*   return temperatures.stream()
+                .gather(TODO)
+                .map(window ->  TODO: calculer la moyenne )
+                .toList();*/
+        return null;
     }
 
     /**
@@ -45,8 +46,9 @@ public class TemperatureAnalyzer {
     public Map<String, List<Double>> groupByRange(List<Double> temperatures) {
         // TODO: Utiliser les streams et groupingBy
         // TODO: Créer les clés sous forme "min-max"
-        return temperatures.stream()
-                .collect(/* TODO */);
+       // return temperatures.stream()
+        //         .collect(/* TODO */);
+        return null;
     }
 
     /**
@@ -56,11 +58,12 @@ public class TemperatureAnalyzer {
     public List<Double> findPeaks(List<Double> temperatures) {
         // TODO: Utiliser windowSliding(3)
         // TODO: Vérifier si l'élément du milieu est un pic
-        return temperatures.stream()
+       /* return temperatures.stream()
                 .gather(Gatherers.windowSliding(3))
-                .filter(window -> /* TODO: vérifier si c'est un pic */)
-                .map(window -> /* TODO: extraire la température du milieu */)
-                .toList();
+                .filter(window ->  TODO: vérifier si c'est un pic )
+                .map(window ->  TODO: extraire la température du milieu )
+                .toList();*/
+        return null;
     }
 
     /**
