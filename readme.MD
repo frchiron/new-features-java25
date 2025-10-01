@@ -1,7 +1,18 @@
-Kata Java 25 : Les Nouveautés
+# Kata Java 25 : Les Nouveautés
+
+Simple projet pour montrer les fonctionnalités Java 25.
+Il n'y a pas de lien entre les différents exercices, vous pouvez les effectuer dans n'importe quel ordre.
+
+## Table des matières
+
+- [Pre-requisites](#Pre-requisites)
+- [Exercice 1 : Primitive Types in Patterns (Preview)](#exercice-1--primitive-types-in-patterns-preview)
+- [Exercice 2 : Flexible Constructor Bodies (Preview)](#exercice-2--flexible-constructor-bodies-preview)
+- [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
+- [Exercice 4 : Scoped Values avec Virtual Threads](#exercice-4--scoped-values-avec-virtual-threads)
 
 
-This is a simple project to showcase Java 25 features.
+
 
 ## Pre-requisites
 
