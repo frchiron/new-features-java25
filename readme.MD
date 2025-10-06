@@ -47,12 +47,8 @@ public String categorizeNumber(Object obj) {
         if (value < 0) return "negative";
         if (value == 0) return "zero";
         return "positive";
-    } else if (obj instanceof Long) {
-        long value = (Long) obj;
-        if (value < 0) return "long negative";
-        return "long positive";
-    }
-    return "not a number";
+    } 
+    return "not an int";
 }
 ```
 * With Java 25
@@ -62,9 +58,7 @@ public String categorizeNumber(Object obj) {
         case int i when i < 0 -> "negative";
         case int i when i == 0 -> "zero";
         case int i -> "positive";
-        case long l when l < 0 -> "long negative";
-        case long l -> "long positive";
-        default -> "not a number";
+        default -> "not an int";
     };
 }
 ```
