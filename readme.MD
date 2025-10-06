@@ -715,15 +715,6 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 > TODO
 
 # OLD PART, TODO needs to see what to keep
-## Exercise 1 – Flexible Constructors (JEP 513)
-* Validate a field before calling super().
-* In `EmployeeTest`, enable the test `super_must_not_be_called_if_validation_fails`: ensure super() is not called if validation fails.
-* Make changes in `Employee` so that the test passes 
-
-
-## Exercise 2 – Pattern matching on primitives - JEP 507
-* In `AnalyzeObject`, replace the casting to int by pattern matching on primitive with `switch`
-> TODO à enrichir customiser
 
 
 ## Exercise 4 - Scoped values - JEP 506
