@@ -11,33 +11,20 @@ public class NumberCategorizer {
      */
     public String categorizeNumber(Object obj) {
         return switch (obj) {
-            // TODO: Complete with patterns for byte
-            // case byte b when /* TODO */ -> /* TODO */;
-
-            // TODO: Complete with patterns for short
-
-            // TODO: Complete with patterns for int
-
-            // TODO: Complete with patterns for long (even/odd)
-
-            // TODO: Complete with patterns for float
-
-            // TODO: Complete with patterns for double
-
+            case byte number when number < 10 -> "very small";
+            case byte number when number >=10 -> "small";
+            case short number when number < 0 -> "negative short";
+            case short number when number >= 0 -> "positive short";
+            case int number when number == 0 -> "zero integer";
+            case int number when number < 0 -> "negative integer";
+            case int number when number > 0 -> "positive integer";
+            case long number when number%2== 0 -> "even long";
+            case long number when number%2!= 0 -> "odd long";
+            case float number when number < 0 -> "negative single-precision decimal";
+            case float number when number >= 0 -> "positive single-precision decimal";
+            case double number when number < 0 -> "negative double-precision decimal";
+            case double number when number >= 0 -> "positive double-precision decimal";
             default -> "unsupported type";
-        };
-    }
-
-    /**
-     * Computes a mathematical operation on two numeric objects
-     * Returns the result as a double
-     */
-    public double calculate(Object a, Object b, String operation) {
-        // TODO: Use pattern matching to extract values
-        // and perform the requested operation (+, -, *, /)
-        return switch (a) {
-            // TODO: Implement
-            default -> 0.0;
         };
     }
 
