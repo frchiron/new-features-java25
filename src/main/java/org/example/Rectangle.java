@@ -1,5 +1,8 @@
 package org.example;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class Rectangle {
     private final double width;
     private final double height;
@@ -11,20 +14,14 @@ public class Rectangle {
      * - Validate that width and height are > 0
      * - Calculate the area
      * - Calculate the perimeter
-     * - Optionally log the creation
      */
     public Rectangle(double width, double height) {
-        // TODO: Validate dimensions
-        if (/* TODO */ true) {
+        if (!validateDimensions(width,height)) {
             throw new IllegalArgumentException("Dimensions must be positive");
         }
 
-        // TODO: Preliminary calculations
-        double calculatedArea = -1/* TODO */;
-        double calculatedPerimeter = -1/* TODO */;
-
-        // TODO: Optional logging
-        System.out.println("Creating a rectangle...");
+        double calculatedArea = computeArea(width,height)/* TODO */;
+        double calculatedPerimeter = computePerimeter(width,height)/* TODO */;
 
         super(); // Explicit call after processing
 
@@ -32,6 +29,18 @@ public class Rectangle {
         this.height = height;
         this.area = calculatedArea;
         this.perimeter = calculatedPerimeter;
+    }
+
+    private static double computePerimeter(double width, double height) {
+        return 2*width+2*height;
+    }
+
+    private static double computeArea(double width, double height) {
+        return width * height;
+    }
+
+    private static boolean validateDimensions(double width, double height) {
+        return width > 0 && height > 0;
     }
 
     /**
@@ -42,34 +51,17 @@ public class Rectangle {
      */
     public Rectangle(double side) {
         // TODO: Validation
-
-        // TODO: Normalization
-        double normalizedSide = -1/* TODO: round to 2 decimal places */;
-
-        this(normalizedSide, normalizedSide);
+        if (side <= 0){
+            throw new IllegalArgumentException("Dimensions must be positive");
+        }
+        
+        this(side, side);
     }
-
+    
     @Override
     public String toString() {
         return "Rectangle[width=%.2f, height=%.2f, area=%.2f, perimeter=%.2f]"
                 .formatted(width, height, area, perimeter);
-    }
-
-    // Tests
-    public static void main(String[] args) {
-        // TODO: Test constructors
-        Rectangle r1 = new Rectangle(5.0, 3.0);
-        System.out.println(r1);
-
-        Rectangle r2 = new Rectangle(4.0); // square
-        System.out.println(r2);
-
-        // TODO: Test error cases
-        try {
-            Rectangle r3 = new Rectangle(-5.0, 3.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Expected error: " + e.getMessage());
-        }
     }
 
 }

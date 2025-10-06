@@ -66,8 +66,6 @@ public String categorizeNumber(Object obj) {
 ### Action
 > Update `NumberCategorizer` using primitive types in pattern, so that all tests in `NumberCategorizerTest` are successful
 
-
-
 ## Exercise 2 : Flexible Constructor Bodies (Preview)
 
 **Objective : Use statements before call to super() or this()**
