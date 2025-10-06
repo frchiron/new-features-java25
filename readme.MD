@@ -11,11 +11,11 @@ There is no connection between the different exercises; you can complete them in
 - [Exercise 1 : Primitive Types in Patterns (Preview)](#exercise-1--primitive-types-in-patterns-preview)
 - [Exercise 2 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
 - [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
-- [Exercice 4 : Scoped Values avec Virtual Threads](#exercise-4--scoped-values-avec-virtual-threads)
-- [Exercise 5 : Primitive Types in Patterns (Preview)](#exercise-1--primitive-types-in-patterns-preview)
-- [Exercise 6 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
-- [Exercice 7 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
-- [Exercice 8 : Scoped Values avec Virtual Threads](#exercice-4--scoped-values-avec-virtual-threads)
+- [Exercice 4 : Scoped Values avec Virtual Threads](#exercise-4--scoped-values-with-virtual-threads)
+- [Exercise 5 : Markdown Documentation Preview (Preview)](#exercice-5--markdown-documentation-comments-preview)
+- [Exercise 6 : Compact Program](#exercise-6---compact-program---jep-512)
+- [Exercice 7 : Unnamed variables](#exercise-7---unnamed-variables)
+- [Exercice 8 : Modules Import](#exercise-8---modules-import)
 
 
 
