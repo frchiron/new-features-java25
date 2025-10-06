@@ -55,7 +55,7 @@ public String categorizeNumber(Object obj) {
     return "not a number";
 }
 ```
-* After Java 25
+* With Java 25
 ```java
 public String categorizeNumber(Object obj) {
     return switch (obj) {
@@ -99,7 +99,7 @@ public class User {
 }
 ```
 
-* After Java 25
+* With Java 25
 ```java
 public class User {
     private final String username;
@@ -139,7 +139,7 @@ windows.add(numbers.subList(i, i + size));
 return windows;
 }
 ```
-* After Java 25
+* With Java 25
 ```java
 import java.util.stream.Gatherers;
 
@@ -162,7 +162,37 @@ return numbers.stream()
 ### How it works
 
 * Before Java 25 -> See `OldWayThreadLocal`
-* After Java 25 -> see `NewWayScopedValue`
+* With Java 25 -> see `NewWayScopedValue` for a detailed example. Below a simple example `ScopedValueExample` :
+
+```
+import java.lang.ScopedValue;
+
+public class ScopedValueExample {
+    // Déclaration d’une scoped value (statique et finale, comme un ThreadLocal)
+    static final ScopedValue<String> USERNAME = ScopedValue.newInstance();
+
+    public static void main(String[] args) {
+        // Définir une valeur pour ce scope
+        ScopedValue.where(USERNAME, "Freddy").run(() -> {
+            doSomething();
+        });
+
+        // Ici USERNAME n’existe plus (hors scope) :
+        System.out.println("Outside scope: " + USERNAME.isBound()); // false
+    }
+
+    static void doSomething() {
+        System.out.println("User: " + USERNAME.get()); // "Freddy"
+
+        // On peut ouvrir un sous-scope avec une autre valeur
+        ScopedValue.where(USERNAME, "Admin").run(() -> {
+            System.out.println("Sub-scope user: " + USERNAME.get()); // "Admin"
+        });
+
+        System.out.println("Back to parent scope: " + USERNAME.get()); // "Freddy"
+    }
+}
+```
 
 ### Action
 
@@ -174,7 +204,7 @@ return numbers.stream()
 ### How it works
 
 * Before Java 25: see `UserWithOldDocumentation`
-* After Java 25: see `UserWithNewDocumentation`
+* With Java 25: see `UserWithNewDocumentation`
 
 ### Action 
 
