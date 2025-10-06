@@ -6,13 +6,18 @@ There is no connection between the different exercises; you can complete them in
 
 ## Table of contents
 
-> TODO translation
-> 
+
 - [Pre-requisites](#Pre-requisites)
 - [Exercise 1 : Primitive Types in Patterns (Preview)](#exercise-1--primitive-types-in-patterns-preview)
 - [Exercise 2 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
 - [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
-- [Exercice 4 : Scoped Values avec Virtual Threads](#exercice-4--scoped-values-avec-virtual-threads)
+- [Exercice 4 : Scoped Values avec Virtual Threads](#exercise-4--scoped-values-avec-virtual-threads)
+- [Exercise 5 : Primitive Types in Patterns (Preview)](#exercise-1--primitive-types-in-patterns-preview)
+- [Exercise 6 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
+- [Exercice 7 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
+- [Exercice 8 : Scoped Values avec Virtual Threads](#exercice-4--scoped-values-avec-virtual-threads)
+
+
 
 
 
@@ -120,8 +125,11 @@ public class User {
 
 ## Exercice 3 : Stream Gatherers (Finalisation)
 
-* Objectif : Utiliser les nouveaux gatherers pour des opérations de stream avancées
-* Avant Java 25
+**Objective : Use new gathers for advanced stream operations**
+
+* See https://openjdk.org/jeps/485
+
+* Before Java 25
 ```java
 public List<List<Integer>> fixedWindowManual(List<Integer> numbers, int size) {
 List<List<Integer>> windows = new ArrayList<>();
@@ -131,7 +139,7 @@ windows.add(numbers.subList(i, i + size));
 return windows;
 }
 ```
-* Avec Java 25
+* After Java 25
 ```java
 import java.util.stream.Gatherers;
 
@@ -141,13 +149,15 @@ return numbers.stream()
 .toList();
 }
 ```
+### Action
 
-* À faire : Squelette de code dans la classe `TemperatureAnalyzer`
+> Update `TemperatureAnalyzer` 
 
 
-## Exercice 4 : Scoped Values avec Virtual Threads
+## Exercise 4 : Scoped Values with Virtual Threads
 
-* Objectif : Utiliser ScopedValue dans un contexte de Virtual Threads
+* Objective : Use ScopedValue in Virtual Threads context
+
 * Squelette de code - Exercice 1 : Micro-service de traitement
 ```java
 import java.time.Instant;
@@ -687,7 +697,23 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 
 * Simplify SayHello so that there is not explicit class
 * Output should be the same when running `SayHello` class
-* 
+
+
+
+## Exercise 7 - Unnamed variables
+**Objective : Use `_` for unused variables**
+
+* see https://openjdk.org/jeps/456
+
+> TODO
+
+## Exercise 8 - Modules import
+**Objective : Avoid multiple `import .` instructions**
+
+* see https://openjdk.org/jeps/511
+
+> TODO
+
 # OLD PART, TODO needs to see what to keep
 ## Exercise 1 – Flexible Constructors (JEP 513)
 * Validate a field before calling super().
