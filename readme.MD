@@ -120,6 +120,8 @@ public class User {
 **Objective : Use new gathers for advanced stream operations**
 
 * See https://openjdk.org/jeps/485
+* You can refer also to https://blog.sciam.fr/2025/04/03/gatherers-java24.html for detailed explanations and examples(in french)
+
 ### How it works
 * Before Java 25
 ```java
@@ -144,6 +146,8 @@ return numbers.stream()
 ### Action
 
 > Update `TemperatureAnalyzer` 
+>    * complete `averageByWindow` method using `Gatherers.windowSliding`
+>    * complete `findIncreasingSequences` method using custom Gatherers
 
 ## Exercise 4 : Scoped Values with Virtual Threads
 
