@@ -12,10 +12,9 @@ There is no connection between the different exercises; you can complete them in
 - [Exercise 2 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
 - [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
 - [Exercice 4 : Scoped Values avec Virtual Threads](#exercise-4--scoped-values-with-virtual-threads)
-- [Exercise 5 : Markdown Documentation Preview (Preview)](#exercice-5--markdown-documentation-comments-preview)
-- [Exercise 6 : Compact Program](#exercise-6---compact-program---jep-512)
-- [Exercice 7 : Unnamed variables](#exercise-7---unnamed-variables)
-- [Exercice 8 : Modules Import](#exercise-8---modules-import)
+- [Exercise 5 : Compact Program](#exercise-5---compact-program---jep-512)
+- [Exercice 6 : Unnamed variables](#exercise-6---unnamed-variables)
+- [Exercice 7 : Modules Import](#exercise-7---modules-import)
 
 ## Pre-requisites
 
