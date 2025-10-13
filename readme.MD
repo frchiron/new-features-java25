@@ -209,7 +209,10 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 
 * see https://openjdk.org/jeps/456
 
-> TODO
+### Action
+
+Update `TransactionProcessor` to use `_` for unused variable
+
 
 ## Exercise 7 - Modules import
 **Objective : Avoid multiple `import .` instructions**
