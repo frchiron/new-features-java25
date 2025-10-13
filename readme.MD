@@ -194,20 +194,8 @@ public class ScopedValueExample {
 
 > Update `OrderMicroService`
 
-## Exercice 5 : Markdown Documentation Comments (Preview)
 
-
-### How it works
-
-* Before Java 25: see `UserWithOldDocumentation`
-* With Java 25: see `UserWithNewDocumentation`
-
-### Action 
-
-* Update `Product` class
-
-
-## Exercise 6 - Compact program - JEP 512
+## Exercise 5 - Compact program - JEP 512
 
 * Compile & run existing `SayHello` class
 ```
@@ -221,14 +209,14 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 * Output should be the same when running `SayHello` class
 
 
-## Exercise 7 - Unnamed variables
+## Exercise 6 - Unnamed variables
 **Objective : Use `_` for unused variables**
 
 * see https://openjdk.org/jeps/456
 
 > TODO
 
-## Exercise 8 - Modules import
+## Exercise 7 - Modules import
 **Objective : Avoid multiple `import .` instructions**
 
 * see https://openjdk.org/jeps/511

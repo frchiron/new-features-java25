@@ -1,18 +1,20 @@
-package org.example;
+package org.example.order;
 
 import java.time.Instant;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.*;
 
+import static java.time.Instant.now;
+
 public class OrderMicroService {
 
     // TODO: Déclarer les ScopedValues nécessaires
     public static final ScopedValue<String> USER_ID = ScopedValue.newInstance();
-    public static final ScopedValue<String> ORDER_ID = null/* TODO */;
-    public static final ScopedValue<String> SESSION_ID = null/* TODO */;
-    public static final ScopedValue<Instant> START_TIME = null/* TODO */;
-    public static final ScopedValue<String> CORRELATION_ID = null/* TODO */;
+    public static final ScopedValue<String> ORDER_ID = ScopedValue.newInstance()/* TODO */;
+    public static final ScopedValue<String> SESSION_ID = ScopedValue.newInstance()/* TODO */;
+    public static final ScopedValue<Instant> START_TIME = ScopedValue.newInstance()/* TODO */;
+    public static final ScopedValue<String> CORRELATION_ID = ScopedValue.newInstance()/* TODO */;
 
     /**
      * Traite une liste de commandes avec Virtual Threads
@@ -38,10 +40,10 @@ public class OrderMicroService {
                 Future<OrderResult> future = executor.submit(() -> {
                     // TODO: Créer un scope avec toutes les valeurs nécessaires
                     return ScopedValue.where(USER_ID, order.userId())
-                            .where(null,null/* TODO: ORDER_ID */)
-                            .where(null,null/* TODO: SESSION_ID */)
-                            .where(null,null/* TODO: START_TIME */)
-                            .where(null,null/* TODO: CORRELATION_ID */)
+                            .where(ORDER_ID,order.generateOrderId()/* TODO: ORDER_ID */)
+                            .where(SESSION_ID,order.generateSessionId()/* TODO: SESSION_ID */)
+                            .where(START_TIME,now()/* TODO: START_TIME */)
+                            .where(CORRELATION_ID,order.generateCorrelationId()/* TODO: CORRELATION_ID */)
                             .call(() -> {
                                 return processOrder(order);
                             });
@@ -86,8 +88,8 @@ public class OrderMicroService {
 
     private void validateOrder(Order order) {
         // TODO: Récupérer USER_ID et ORDER_ID depuis le scope
-        String userId = null/* TODO */;
-        String orderId = null/* TODO */;
+        String userId = USER_ID.get();/* TODO */;
+        String orderId = ORDER_ID.get();/* TODO */;
 
         log("🔍 Validation de la commande");
         simulateWork(50);
@@ -131,7 +133,7 @@ public class OrderMicroService {
         simulateWork(200);
 
         // TODO: Utiliser CORRELATION_ID pour tracer le paiement
-        String correlationId = null/* TODO */;
+        String correlationId = CORRELATION_ID.get();/* TODO */;
         log("  ID de corrélation paiement: " + correlationId);
     }
 
@@ -140,16 +142,16 @@ public class OrderMicroService {
         simulateWork(80);
 
         // TODO: Récupérer SESSION_ID pour personnaliser l'email
-        String sessionId =null /* TODO */;
+        String sessionId = SESSION_ID.get(); /* TODO */;
     }
 
     private void log(String message) {
         // TODO: Afficher un log complet avec toutes les infos du scope
-        String userId = null/* TODO: récupérer USER_ID */;
-        String orderId = null/* TODO: récupérer ORDER_ID */;
-        Instant start = null/* TODO: récupérer START_TIME */;
+        String userId = USER_ID.get();/* TODO: récupérer USER_ID */;
+        String orderId = ORDER_ID.get();/* TODO: récupérer ORDER_ID */;
+        Instant start = START_TIME.get()/* TODO: récupérer START_TIME */;
 
-        long elapsed = -5/* TODO: calculer le temps écoulé en ms */;
+        long elapsed = Duration.between(start,now()).toMillis();/* TODO: calculer le temps écoulé en ms */;
 
         System.out.printf("[VT-%d][User:%s][Order:%s][%dms] %s%n",
                 Thread.currentThread().threadId(),
@@ -168,25 +170,8 @@ public class OrderMicroService {
         }
     }
 
-    // Classes de support
-    record Order(String userId, List<String> items) {
-        public String generateOrderId() {
-            return "ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        }
 
-        public String generateSessionId() {
-            return "SESS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        }
-
-        public String generateCorrelationId() {
-            return "CORR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        }
-    }
-
-    record OrderResult(String orderId, String status, double amount) {}
-
-    // Tests
-    public static void main(String[] args) {
+     static void main(String[] args) {
         OrderMicroService service = new OrderMicroService();
 
         // TODO: Créer plusieurs commandes de test
