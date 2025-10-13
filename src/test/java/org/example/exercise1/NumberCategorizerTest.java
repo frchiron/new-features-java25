@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise1;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise1;
 public class NumberCategorizer {
     /**
      * Categorize an object depending on its type & value

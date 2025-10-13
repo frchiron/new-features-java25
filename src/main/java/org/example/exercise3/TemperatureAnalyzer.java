@@ -1,12 +1,9 @@
-package org.example;
+package org.example.exercise3;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 import java.util.stream.Gatherer;
 import java.util.stream.Gatherers;
-import java.util.stream.Stream;
 
 public class TemperatureAnalyzer {
 

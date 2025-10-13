@@ -1,10 +1,8 @@
-package org.example;
+package org.example.exercise3;
 
-import org.assertj.core.api.ListAssert;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.stream.Gatherers;
 
 import static org.assertj.core.api.ListAssert.assertThatList;
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -1,7 +1,4 @@
-package org.example;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+package org.example.exercise2;
 
 public class Rectangle {
     private final double width;

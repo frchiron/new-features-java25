@@ -1,4 +1,4 @@
-package org.example.users;
+package org.example.exercise7.users;
 
 import java.time.LocalDate;
 

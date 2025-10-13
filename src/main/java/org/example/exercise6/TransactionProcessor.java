@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise6;
 
 import java.time.Duration;
 import java.time.Instant;

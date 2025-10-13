@@ -1,4 +1,4 @@
-package org.example.order;
+package org.example.exercise4.order;
 
 import java.util.List;
 import java.util.UUID;
