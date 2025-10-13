@@ -17,11 +17,6 @@ There is no connection between the different exercises; you can complete them in
 - [Exercice 7 : Unnamed variables](#exercise-7---unnamed-variables)
 - [Exercice 8 : Modules Import](#exercise-8---modules-import)
 
-
-
-
-
-
 ## Pre-requisites
 
 * Install JDK 25 and check `javac` returns 25 

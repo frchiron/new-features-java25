@@ -1,24 +1,8 @@
-package org.example;
+package org.example.users;
 
 
-// ❌ Imports verbeux et nombreux
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.format.DateTimeFormatter;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import javax.sql.DataSource;
+import module java.base;
+import module java.sql;
 
 public class UserService {
 
@@ -58,4 +42,3 @@ public class UserService {
     }
 }
 
-record User(int id, String name, LocalDate birthDate) {}

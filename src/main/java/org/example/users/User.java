@@ -1,0 +1,5 @@
+package org.example.users;
+
+import java.time.LocalDate;
+
+record User(int id, String name, LocalDate birthDate) {}
