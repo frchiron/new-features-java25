@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise5;
 
 public class SayHello {
 

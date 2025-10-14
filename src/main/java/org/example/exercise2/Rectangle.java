@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise2;
 
 public class Rectangle {
     private final double width;
@@ -49,27 +49,11 @@ public class Rectangle {
         this(normalizedSide, normalizedSide);
     }
 
+    
     @Override
     public String toString() {
         return "Rectangle[width=%.2f, height=%.2f, area=%.2f, perimeter=%.2f]"
                 .formatted(width, height, area, perimeter);
-    }
-
-    // Tests
-    public static void main(String[] args) {
-        // TODO: Test constructors
-        Rectangle r1 = new Rectangle(5.0, 3.0);
-        System.out.println(r1);
-
-        Rectangle r2 = new Rectangle(4.0); // square
-        System.out.println(r2);
-
-        // TODO: Test error cases
-        try {
-            Rectangle r3 = new Rectangle(-5.0, 3.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Expected error: " + e.getMessage());
-        }
     }
 
 }

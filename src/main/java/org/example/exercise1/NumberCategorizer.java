@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise1;
 public class NumberCategorizer {
     /**
      * Categorize an object depending on its type & value
@@ -25,19 +25,6 @@ public class NumberCategorizer {
             // TODO: Complete with patterns for double
 
             default -> "unsupported type";
-        };
-    }
-
-    /**
-     * Computes a mathematical operation on two numeric objects
-     * Returns the result as a double
-     */
-    public double calculate(Object a, Object b, String operation) {
-        // TODO: Use pattern matching to extract values
-        // and perform the requested operation (+, -, *, /)
-        return switch (a) {
-            // TODO: Implement
-            default -> 0.0;
         };
     }
 

@@ -12,15 +12,9 @@ There is no connection between the different exercises; you can complete them in
 - [Exercise 2 : Flexible Constructor Bodies (Preview)](#exercise-2--flexible-constructor-bodies-preview)
 - [Exercice 3 : Stream Gatherers (Finalisation)](#exercice-3--stream-gatherers-finalisation)
 - [Exercice 4 : Scoped Values avec Virtual Threads](#exercise-4--scoped-values-with-virtual-threads)
-- [Exercise 5 : Markdown Documentation Preview (Preview)](#exercice-5--markdown-documentation-comments-preview)
-- [Exercise 6 : Compact Program](#exercise-6---compact-program---jep-512)
-- [Exercice 7 : Unnamed variables](#exercise-7---unnamed-variables)
-- [Exercice 8 : Modules Import](#exercise-8---modules-import)
-
-
-
-
-
+- [Exercise 5 : Compact Program](#exercise-5---compact-program---jep-512)
+- [Exercice 6 : Unnamed variables](#exercise-6---unnamed-variables)
+- [Exercice 7 : Modules Import](#exercise-7---modules-import)
 
 ## Pre-requisites
 
@@ -47,12 +41,8 @@ public String categorizeNumber(Object obj) {
         if (value < 0) return "negative";
         if (value == 0) return "zero";
         return "positive";
-    } else if (obj instanceof Long) {
-        long value = (Long) obj;
-        if (value < 0) return "long negative";
-        return "long positive";
-    }
-    return "not a number";
+    } 
+    return "not an int";
 }
 ```
 * With Java 25
@@ -62,17 +52,13 @@ public String categorizeNumber(Object obj) {
         case int i when i < 0 -> "negative";
         case int i when i == 0 -> "zero";
         case int i -> "positive";
-        case long l when l < 0 -> "long negative";
-        case long l -> "long positive";
-        default -> "not a number";
+        default -> "not an int";
     };
 }
 ```
 
 ### Action
 > Update `NumberCategorizer` using primitive types in pattern, so that all tests in `NumberCategorizerTest` are successful
-
-
 
 ## Exercise 2 : Flexible Constructor Bodies (Preview)
 
@@ -128,6 +114,8 @@ public class User {
 **Objective : Use new gathers for advanced stream operations**
 
 * See https://openjdk.org/jeps/485
+* You can refer also to https://blog.sciam.fr/2025/04/03/gatherers-java24.html for detailed explanations and examples(in french)
+
 ### How it works
 * Before Java 25
 ```java
@@ -152,6 +140,8 @@ return numbers.stream()
 ### Action
 
 > Update `TemperatureAnalyzer` 
+>    * complete `averageByWindow` method using `Gatherers.windowSliding`
+>    * complete `findIncreasingSequences` method using custom Gatherers
 
 ## Exercise 4 : Scoped Values with Virtual Threads
 
@@ -198,20 +188,8 @@ public class ScopedValueExample {
 
 > Update `OrderMicroService`
 
-## Exercice 5 : Markdown Documentation Comments (Preview)
 
-
-### How it works
-
-* Before Java 25: see `UserWithOldDocumentation`
-* With Java 25: see `UserWithNewDocumentation`
-
-### Action 
-
-* Update `Product` class
-
-
-## Exercise 6 - Compact program - JEP 512
+## Exercise 5 - Compact program - JEP 512
 
 * Compile & run existing `SayHello` class
 ```
@@ -225,14 +203,17 @@ $HOME/Apps/jdk/jdk-25/bin/java.exe SayHello.java
 * Output should be the same when running `SayHello` class
 
 
-## Exercise 7 - Unnamed variables
+## Exercise 6 - Unnamed variables
 **Objective : Use `_` for unused variables**
 
 * see https://openjdk.org/jeps/456
 
-> TODO
+### Action
 
-## Exercise 8 - Modules import
+Update `TransactionProcessor` to use `_` for unused variable
+
+
+## Exercise 7 - Modules import
 **Objective : Avoid multiple `import .` instructions**
 
 * see https://openjdk.org/jeps/511

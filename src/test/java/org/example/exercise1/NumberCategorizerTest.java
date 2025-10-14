@@ -1,4 +1,4 @@
-package org.example;
+package org.example.exercise1;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -53,8 +53,8 @@ class NumberCategorizerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"3.14,positive simple-precision decimal",
-            "-3.14,negative simple-precision decimal"
+    @CsvSource({"3.14,positive single-precision decimal",
+            "-3.14,negative single-precision decimal"
     })
     void categorize_float(float input, String expectedType) {
         assertEquals(expectedType, numberCategorizer.categorizeNumber(input));
@@ -68,25 +68,6 @@ class NumberCategorizerTest {
         assertEquals(expectedType, numberCategorizer.categorizeNumber(input));
     }
 
-    @ParameterizedTest
-    @CsvSource({"10,5,+,15",
-            "3,4,-,-1",
-            "3,12,*,36",
-            "41,4,/,10",
-    })
-    void returns_calculation_when_ints(int firstOperand, int secondOperand, String operation, double expectedResult){
-        assertEquals(expectedResult,numberCategorizer.calculate(firstOperand, secondOperand, operation));
-    }
-
-    // TODO results are incorrect , we need to update them
-    @ParameterizedTest
-    @CsvSource({"10.26556,5.26556,+,15",
-            "3.89,4.1,-,-1",
-            "3.02,12.45,*,36",
-            "41.9,4.45545,/,10",
-    })
-    void returns_calculation_when_double(double firstOperand, double secondOperand, String operation, double expectedResult){
-        assertEquals(expectedResult,numberCategorizer.calculate(firstOperand, secondOperand, operation));
-    }
+ 
 
 }
